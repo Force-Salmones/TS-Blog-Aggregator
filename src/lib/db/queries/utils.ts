@@ -4,3 +4,7 @@ export function firstOrUndefined<T>(items: T[]) {
   }
   return items[0];
 }
+
+export type Feed = typeof feeds.$inferSelect;
+
+export type User = typeof users.$inferSelect;
