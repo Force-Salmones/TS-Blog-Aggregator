@@ -1,8 +1,8 @@
-import { Feed, User } from "src/lib/db/queries/utils";
+import { fetchFeed } from "src/fetchFeed";
 import { db } from "..";
 import { users, feeds, feed_follows } from "../schema";
-import { readConfig } from "src/config";
-import { eq } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
+import { createPost, hasPost } from "./posts";
 
 export async function createFeed(name: string, url: string, user_id: string) {
     const [result] = await db.insert(feeds).values({
@@ -65,4 +65,40 @@ export async function getFeedFollowsForUser(userId: string) {
   .innerJoin(users, eq(feed_follows.userId, users.id));
 
   return result;
+}
+
+export async function deleteFeedFollow(userId: string, url: string) {
+  const feed = await getFeed(url);
+  await db.delete(feed_follows).where(
+    and(
+      eq(feed_follows.userId, userId),
+      eq(feed_follows.feedId, feed.id)
+    ));
+}
+
+export async function markFeedFetched(url: string) {
+    await db.update(feeds)
+            .set({
+                lastFetchedAt: new Date(),
+                updatedAt: new Date()
+            })
+            .where(eq(feeds.url, url));
+        }
+
+export async function getNextFeedToFetch() {
+    const query = await db.select()
+                            .from(feeds)
+                            .orderBy(sql`${feeds.lastFetchedAt} asc nulls first`);
+    return query[0];
+}
+
+export async function scrapeFeeds(){
+    const feed = await getNextFeedToFetch();
+    await markFeedFetched(feed.url);
+    const result = await fetchFeed(feed.url);
+    for (const item of result.channel.item){
+        if (!hasPost(item.link)){
+        createPost(item.title,item.link,feed.id,item.description,item.pubDate);
+        }
+    }
 }

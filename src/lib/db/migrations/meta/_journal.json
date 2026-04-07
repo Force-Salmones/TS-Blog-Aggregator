@@ -5,15 +5,36 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1775511655970,
-      "tag": "0000_bored_loa",
+      "when": 1775511655969,
+      "tag": "0000_dizzy_the_hand",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
+      "when": 1775511655970,
+      "tag": "0001_bored_loa",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
       "when": 1775519232389,
-      "tag": "0001_handy_magik",
+      "tag": "0002_handy_magik",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1775563588761,
+      "tag": "0003_motionless_cloak",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1775567859429,
+      "tag": "0004_robust_vanisher",
       "breakpoints": true
     }
   ]
